@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar - VillaMaravilha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <span>Villa</span>Maravilha
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/passeios">Passeios</a>
+                <a href="/combos">Combos</a>
+                <a href="/admin">Admin</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/agendar" class="btn btn-primary">Reservar</a>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <section class="page-header" style="padding-bottom: 40px;">
+        <div class="container">
+            <span class="hero-badge">FÉRIAS 2024</span>
+            <h1>Reserve sua Aventura</h1>
+            <p>Escolha as melhores datas e experiências para viver o verão dos seus sonhos.</p>
+        </div>
+    </section>
+
+    <section class="container" style="padding-bottom: 60px;">
+        <div class="booking-layout">
+            <div class="booking-main">
+                <div class="booking-steps">
+                    <div class="booking-step active" id="step1Indicator">
+                        <span class="step-number">1</span>
+                        <span>Data</span>
+                    </div>
+                    <div class="booking-step" id="step2Indicator">
+                        <span class="step-number">2</span>
+                        <span>Passeio</span>
+                    </div>
+                    <div class="booking-step" id="step3Indicator">
+                        <span class="step-number">3</span>
+                        <span>Resumo</span>
+                    </div>
+                </div>
+
+                <div id="step1" class="booking-step-content">
+                    <div class="date-picker">
+                        <h3>📅 Quando vamos?</h3>
+                        <div class="date-grid" id="dateGrid"></div>
+                    </div>
+
+                    <div class="travelers-section">
+                        <h3>👥 Quem vai com você?</h3>
+                        <div class="traveler-row">
+                            <div class="traveler-info">
+                                <div class="traveler-icon">👤</div>
+                                <div>
+                                    <div class="traveler-label">Adultos</div>
+                                    <div class="traveler-desc">A partir de 12 anos</div>
+                                </div>
+                            </div>
+                            <div class="quantity-control">
+                                <button class="qty-btn" onclick="updateQty('adultos', -1)">−</button>
+                                <span class="qty-value" id="adultosQty">2</span>
+                                <button class="qty-btn" onclick="updateQty('adultos', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="traveler-row">
+                            <div class="traveler-info">
+                                <div class="traveler-icon">👶</div>
+                                <div>
+                                    <div class="traveler-label">Crianças</div>
+                                    <div class="traveler-desc">5 a 11 anos</div>
+                                </div>
+                            </div>
+                            <div class="quantity-control">
+                                <button class="qty-btn" onclick="updateQty('criancas', -1)">−</button>
+                                <span class="qty-value" id="criancasQty">0</span>
+                                <button class="qty-btn" onclick="updateQty('criancas', 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 32px; text-align: right;">
+                        <button class="btn btn-primary btn-lg" onclick="nextStep(2)">Continuar →</button>
+                    </div>
+                </div>
+
+                <div id="step2" class="booking-step-content" style="display: none;">
+                    <h3 style="margin-bottom: 24px;">🏝️ Escolha sua experiência</h3>
+                    <div id="experienciasList"></div>
+                    <div style="margin-top: 32px; display: flex; justify-content: space-between;">
+                        <button class="btn btn-outline" onclick="nextStep(1)">← Voltar</button>
+                        <button class="btn btn-primary btn-lg" onclick="nextStep(3)">Continuar →</button>
+                    </div>
+                </div>
+
+                <div id="step3" class="booking-step-content" style="display: none;">
+                    <h3 style="margin-bottom: 24px;">✅ Confirme sua reserva</h3>
+                    <div id="resumoReserva" style="background: var(--bg-light); padding: 24px; border-radius: var(--radius);">
+                    </div>
+                    <div style="margin-top: 32px; display: flex; justify-content: space-between;">
+                        <button class="btn btn-outline" onclick="nextStep(2)">← Voltar</button>
+                        <button class="btn btn-primary btn-lg" onclick="goToPayment()">Confirmar Reserva →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-sidebar">
+                <div class="summary-card">
+                    <h3 class="summary-title">Resumo da Reserva</h3>
+                    <div class="summary-item">
+                        <div class="summary-item-icon">📅</div>
+                        <div>
+                            <div class="summary-item-label">DATA</div>
+                            <div class="summary-item-value" id="summaryDate">Selecione uma data</div>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-item-icon">👥</div>
+                        <div>
+                            <div class="summary-item-label">PASSAGEIROS</div>
+                            <div class="summary-item-value" id="summaryPassengers">2 Adultos</div>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-item-icon">🏝️</div>
+                        <div>
+                            <div class="summary-item-label">ITEM</div>
+                            <div class="summary-item-value" id="summaryItem">Selecione um passeio</div>
+                        </div>
+                    </div>
+                    <div class="summary-total">
+                        <span class="summary-total-label">Total</span>
+                        <span class="summary-total-value" id="summaryTotal">R$ 0,00</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="goToPayment()">
+                        Confirmar Reserva →
+                    </button>
+                    <p style="text-align: center; font-size: 12px; color: var(--text-gray); margin-top: 12px;">
+                        🔒 Pagamento Seguro
+                    </p>
+                </div>
+
+                <div style="background: var(--secondary-light); padding: 20px; border-radius: var(--radius); margin-top: 16px;">
+                    <h4 style="font-size: 14px; margin-bottom: 8px;">Precisa de ajuda?</h4>
+                    <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 12px;">Fale com nossos especialistas locais para montar seu roteiro.</p>
+                    <a href="#" style="color: var(--secondary); font-weight: 600; font-size: 14px;">Chat Online →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2024 VillaMaravilha Turismo. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        let booking = {
+            data: null,
+            adultos: 2,
+            criancas: 0,
+            tipo: 'passeio',
+            itemId: null,
+            itemNome: null,
+            preco: 0
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tipo')) {
+            booking.tipo = urlParams.get('tipo');
+        }
+        if (urlParams.get('id')) {
+            booking.itemId = parseInt(urlParams.get('id'));
+        }
+
+        async function initBooking() {
+            await loadDates();
+            await loadExperiencias();
+        }
+
+        async function loadDates() {
+            const datas = await API.getDatasDisponiveis();
+            const container = document.getElementById('dateGrid');
+            const meses = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+            const dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            
+            container.innerHTML = datas.slice(0, 7).map((d, i) => {
+                const date = new Date(d.data + 'T12:00:00');
+                return `
+                    <div class="date-item ${i === 0 ? 'selected' : ''}" onclick="selectDate('${d.data}', this)">
+                        <div class="month">${meses[date.getMonth()]}</div>
+                        <div class="day">${date.getDate()}</div>
+                        <div class="weekday">${dias[date.getDay()]}</div>
+                    </div>
+                `;
+            }).join('');
+
+            if (datas.length > 0) {
+                booking.data = datas[0].data;
+                updateSummary();
+            }
+        }
+
+        async function loadExperiencias() {
+            const passeios = await API.getPasseios();
+            const combos = await API.getCombos();
+            const container = document.getElementById('experienciasList');
+
+            let items = [];
+            if (booking.tipo === 'combo' && booking.itemId) {
+                const combo = combos.find(c => c.id === booking.itemId);
+                if (combo) {
+                    items = [{ ...combo, isCombo: true }];
+                }
+            } else {
+                items = [...passeios.map(p => ({ ...p, isCombo: false })), ...combos.map(c => ({ ...c, isCombo: true }))];
+            }
+
+            container.innerHTML = items.map((item, i) => `
+                <div class="passeio-card ${i === 0 || item.id === booking.itemId ? 'selected' : ''}" 
+                     onclick="selectItem(${item.id}, '${item.isCombo ? 'combo' : 'passeio'}', '${item.nome.replace(/'/g, "\\'")}', ${item.preco}, this)"
+                     style="display: flex; gap: 16px; padding: 16px; margin-bottom: 12px; cursor: pointer;">
+                    <img src="${item.imagem || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200'}" 
+                         style="width: 100px; height: 80px; object-fit: cover; border-radius: 8px;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <h4 style="font-size: 16px; margin-bottom: 4px;">${item.nome}</h4>
+                                <p style="font-size: 13px; color: var(--text-gray);">${item.descricao_curta || item.descricao || ''}</p>
+                            </div>
+                            ${item.isCombo ? '<span style="background: var(--primary); color: white; padding: 2px 8px; border-radius: 10px; font-size: 10px;">COMBO</span>' : ''}
+                        </div>
+                        <div style="display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--text-gray);">
+                            ${item.duracao ? `<span>⏱ ${item.duracao}</span>` : ''}
+                            ${item.incluso ? `<span>✓ ${item.incluso.split(',')[0]}</span>` : ''}
+                        </div>
+                        <div style="margin-top: 8px;">
+                            ${item.preco_original ? `<del style="color: var(--text-light); font-size: 12px;">R$ ${item.preco_original.toFixed(2)}</del>` : ''}
+                            <strong style="color: var(--primary); font-size: 18px;">R$ ${item.preco.toFixed(2)}</strong>
+                            <span style="font-size: 12px; color: var(--text-gray);">/pessoa</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            if (items.length > 0) {
+                const firstItem = booking.itemId ? items.find(i => i.id === booking.itemId) : items[0];
+                if (firstItem) {
+                    booking.itemId = firstItem.id;
+                    booking.tipo = firstItem.isCombo ? 'combo' : 'passeio';
+                    booking.itemNome = firstItem.nome;
+                    booking.preco = firstItem.preco;
+                    updateSummary();
+                }
+            }
+        }
+
+        function selectDate(data, el) {
+            document.querySelectorAll('.date-item').forEach(d => d.classList.remove('selected'));
+            el.classList.add('selected');
+            booking.data = data;
+            updateSummary();
+        }
+
+        function selectItem(id, tipo, nome, preco, el) {
+            document.querySelectorAll('#experienciasList .passeio-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            booking.itemId = id;
+            booking.tipo = tipo;
+            booking.itemNome = nome;
+            booking.preco = preco;
+            updateSummary();
+        }
+
+        function updateQty(tipo, delta) {
+            if (tipo === 'adultos') {
+                booking.adultos = Math.max(1, booking.adultos + delta);
+                document.getElementById('adultosQty').textContent = booking.adultos;
+            } else {
+                booking.criancas = Math.max(0, booking.criancas + delta);
+                document.getElementById('criancasQty').textContent = booking.criancas;
+            }
+            updateSummary();
+        }
+
+        function updateSummary() {
+            if (booking.data) {
+                const date = new Date(booking.data + 'T12:00:00');
+                document.getElementById('summaryDate').textContent = date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+            }
+            
+            let passengersText = `${booking.adultos} Adulto${booking.adultos > 1 ? 's' : ''}`;
+            if (booking.criancas > 0) {
+                passengersText += `, ${booking.criancas} Criança${booking.criancas > 1 ? 's' : ''}`;
+            }
+            document.getElementById('summaryPassengers').textContent = passengersText;
+            
+            if (booking.itemNome) {
+                document.getElementById('summaryItem').textContent = booking.itemNome;
+            }
+            
+            const total = booking.preco * (booking.adultos + booking.criancas * 0.5);
+            document.getElementById('summaryTotal').textContent = `R$ ${total.toFixed(2)}`;
+
+            document.getElementById('resumoReserva').innerHTML = `
+                <div style="display: grid; gap: 16px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-gray);">📅 Data</span>
+                        <strong>${booking.data ? new Date(booking.data + 'T12:00:00').toLocaleDateString('pt-BR') : '-'}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-gray);">🏝️ ${booking.tipo === 'combo' ? 'Combo' : 'Passeio'}</span>
+                        <strong>${booking.itemNome || '-'}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-gray);">👥 Passageiros</span>
+                        <strong>${passengersText}</strong>
+                    </div>
+                    <hr style="border: none; border-top: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-gray);">Subtotal</span>
+                        <strong>R$ ${total.toFixed(2)}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 20px;">
+                        <strong>Total</strong>
+                        <strong style="color: var(--primary);">R$ ${total.toFixed(2)}</strong>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextStep(step) {
+            document.querySelectorAll('.booking-step-content').forEach(s => s.style.display = 'none');
+            document.getElementById(`step${step}`).style.display = 'block';
+            
+            document.querySelectorAll('.booking-step').forEach((s, i) => {
+                s.classList.remove('active', 'completed');
+                if (i + 1 < step) s.classList.add('completed');
+                if (i + 1 === step) s.classList.add('active');
+            });
+        }
+
+        function goToPayment() {
+            if (!booking.data || !booking.itemId) {
+                alert('Por favor, selecione uma data e um passeio.');
+                return;
+            }
+            
+            const total = booking.preco * (booking.adultos + booking.criancas * 0.5);
+            const params = new URLSearchParams({
+                data: booking.data,
+                tipo: booking.tipo,
+                id: booking.itemId,
+                nome: booking.itemNome,
+                adultos: booking.adultos,
+                criancas: booking.criancas,
+                total: total
+            });
+            window.location.href = `/pagamento?${params.toString()}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', initBooking);
+    </script>
+</body>
+</html>

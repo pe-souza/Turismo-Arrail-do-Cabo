@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Confirmada - VillaMaravilha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <span>Villa</span>Maravilha
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/passeios">Passeios</a>
+                <a href="/admin">Admin</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/agendar" class="btn btn-primary">Nova Reserva</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="confirmation-page">
+        <div class="confirmation-card">
+            <div class="confirmation-icon">✓</div>
+            <h1 class="confirmation-title">Reserva Confirmada!</h1>
+            <p class="confirmation-subtitle">Sua aventura em Arraial do Cabo está garantida. Prepare as malas!</p>
+
+            <div class="confirmation-details">
+                <div class="detail-row">
+                    <span class="detail-label">📅 DATA</span>
+                    <span class="detail-value" id="confData">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🏝️ PASSEIO</span>
+                    <span class="detail-value" id="confPasseio">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">👥 VIAJANTES</span>
+                    <span class="detail-value" id="confViajantes">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">🎫 CÓDIGO</span>
+                    <span class="detail-value" id="confCodigo">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">💰 VALOR TOTAL</span>
+                    <span class="detail-value price" id="confValor">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">STATUS</span>
+                    <span class="status-badge pago">PAGO</span>
+                </div>
+            </div>
+
+            <div class="whatsapp-notice">
+                <span style="font-size: 32px;">💬</span>
+                <div>
+                    <strong>Tudo certo!</strong>
+                    <p style="margin: 0;">Enviamos os detalhes e o voucher desta reserva automaticamente para o seu WhatsApp.</p>
+                </div>
+            </div>
+
+            <a href="#" id="downloadVoucher" class="btn btn-primary btn-lg" style="width: 100%;">
+                📄 Baixar Voucher
+            </a>
+
+            <a href="/" class="btn btn-outline" style="width: 100%; margin-top: 12px;">
+                Voltar para a página inicial
+            </a>
+
+            <p style="margin-top: 24px; font-size: 13px; color: var(--text-gray);">
+                Dúvidas? Entre em contato pelo nosso <a href="#" style="color: var(--secondary);">chat online</a>.
+            </p>
+        </div>
+    </section>
+
+    <footer style="background: transparent; padding: 20px;">
+        <div class="container" style="text-align: center;">
+            <div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 12px;">
+                <a href="#" style="color: var(--text-gray);">Instagram</a>
+                <a href="#" style="color: var(--text-gray);">Facebook</a>
+            </div>
+            <p style="font-size: 12px; color: var(--text-gray);">© 2024 VillaMaravilha. Feito com sol e mar.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        function initConfirmation() {
+            const params = new URLSearchParams(window.location.search);
+            
+            const data = params.get('data');
+            if (data) {
+                const date = new Date(data + 'T12:00:00');
+                document.getElementById('confData').textContent = date.toLocaleDateString('pt-BR', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            }
+
+            document.getElementById('confPasseio').textContent = params.get('passeio') || '-';
+            
+            const adultos = parseInt(params.get('adultos')) || 0;
+            const criancas = parseInt(params.get('criancas')) || 0;
+            let viajantes = `${adultos} Adulto${adultos > 1 ? 's' : ''}`;
+            if (criancas > 0) {
+                viajantes += `, ${criancas} Criança${criancas > 1 ? 's' : ''}`;
+            }
+            document.getElementById('confViajantes').textContent = viajantes;
+            
+            document.getElementById('confCodigo').textContent = '#' + (params.get('codigo') || 'VM-0000');
+            
+            const total = parseFloat(params.get('total')) || 0;
+            document.getElementById('confValor').textContent = `R$ ${total.toFixed(2)}`;
+
+            const nome = params.get('nome');
+            const passeio = params.get('passeio');
+            const telefone = params.get('telefone');
+            const codigo = params.get('codigo');
+
+            if (nome && passeio) {
+                fetch(`/api/whatsapp/cliente?nome=${encodeURIComponent(nome)}&passeio=${encodeURIComponent(passeio)}&data=${encodeURIComponent(data)}&valor=${total}&codigo=${encodeURIComponent(codigo)}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('WhatsApp link gerado:', data.link);
+                    });
+            }
+
+            document.getElementById('downloadVoucher').addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Voucher em PDF seria gerado aqui. Esta funcionalidade requer integração com biblioteca de geração de PDF.');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initConfirmation);
+    </script>
+</body>
+</html>

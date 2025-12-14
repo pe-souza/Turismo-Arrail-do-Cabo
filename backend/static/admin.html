@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - VillaMaravilha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            background: #1a1a2e;
+            padding: 24px;
+            color: white;
+        }
+        .admin-logo {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        .admin-logo span { color: var(--primary); }
+        .admin-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+        .admin-nav a:hover, .admin-nav a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .admin-content {
+            padding: 32px;
+            background: var(--bg-light);
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .stat-card h3 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        .stat-card p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0;
+        }
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-gray);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .form-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .form-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .form-modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .form-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .form-modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            border: none;
+        }
+        .action-btn.edit {
+            background: var(--secondary-light);
+            color: var(--secondary);
+        }
+        .action-btn.delete {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+        @media (max-width: 768px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+            .admin-sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-logo"><span>Villa</span>Maravilha</div>
+            <nav class="admin-nav">
+                <a href="/" target="_blank">🏠 Ver Site</a>
+                <a href="#" class="active" data-section="dashboard">📊 Dashboard</a>
+                <a href="#" data-section="passeios">🏝️ Passeios</a>
+                <a href="#" data-section="combos">📦 Combos</a>
+                <a href="#" data-section="reservas">📋 Reservas</a>
+                <a href="#" data-section="datas">📅 Datas</a>
+                <a href="#" data-section="config">⚙️ Configurações</a>
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+            <div id="dashboard" class="admin-section active">
+                <div class="admin-header">
+                    <h1>Dashboard</h1>
+                    <span style="color: var(--text-gray);">Bem-vindo ao painel administrativo</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="statPasseios">0</h3>
+                        <p>Passeios Ativos</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statCombos">0</h3>
+                        <p>Combos Disponíveis</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statReservas">0</h3>
+                        <p>Reservas Totais</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statReceita">R$ 0</h3>
+                        <p>Receita Total</p>
+                    </div>
+                </div>
+                <div class="admin-table">
+                    <h3 style="padding: 20px; border-bottom: 1px solid var(--border);">Últimas Reservas</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Cliente</th>
+                                <th>Passeio</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ultimasReservas"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="passeios" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Passeios</h1>
+                    <button class="btn btn-primary" onclick="openPasseioModal()">+ Novo Passeio</button>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Duração</th>
+                                <th>Preço</th>
+                                <th>Avaliação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="passeiosList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="combos" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Combos</h1>
+                    <button class="btn btn-primary" onclick="openComboModal()">+ Novo Combo</button>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Passeios</th>
+                                <th>Preço</th>
+                                <th>Economia</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="combosList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="reservas" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Reservas</h1>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Cliente</th>
+                                <th>Telefone</th>
+                                <th>Passeio</th>
+                                <th>Data</th>
+                                <th>Viajantes</th>
+                                <th>Valor</th>
+                                <th>Pagamento</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservasList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="datas" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Datas Disponíveis</h1>
+                    <button class="btn btn-primary" onclick="openDataModal()">+ Adicionar Data</button>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Vagas</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="datasList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="config" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Configurações</h1>
+                </div>
+                <div style="background: white; padding: 32px; border-radius: 12px; max-width: 600px;">
+                    <form id="configForm">
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label>Nome da Empresa</label>
+                            <input type="text" id="configNome" class="form-control" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label>WhatsApp do Administrador</label>
+                            <input type="text" id="configWhatsapp" placeholder="5522999999999" class="form-control" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                            <small style="color: var(--text-gray);">Formato: código do país + DDD + número (sem espaços ou traços)</small>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 20px;">
+                            <label>Desconto PIX (%)</label>
+                            <input type="number" id="configDesconto" min="0" max="20" class="form-control" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="form-modal" id="passeioModal">
+        <div class="form-modal-content">
+            <div class="form-modal-header">
+                <h2 id="passeioModalTitle">Novo Passeio</h2>
+                <button class="form-modal-close" onclick="closeModal('passeioModal')">&times;</button>
+            </div>
+            <form id="passeioForm">
+                <input type="hidden" id="passeioId">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Nome</label>
+                    <input type="text" id="passeioNome" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Descrição Curta</label>
+                    <input type="text" id="passeioDescCurta" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Descrição Completa</label>
+                    <textarea id="passeioDescricao" rows="3" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;"></textarea>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div class="form-group">
+                        <label>Preço (R$)</label>
+                        <input type="number" id="passeioPreco" step="0.01" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Preço Original (R$)</label>
+                        <input type="number" id="passeioPrecoOriginal" step="0.01" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div class="form-group">
+                        <label>Duração</label>
+                        <input type="text" id="passeioDuracao" placeholder="Ex: 4 horas" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Máx. Pessoas</label>
+                        <input type="number" id="passeioMaxPessoas" value="10" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>URL da Imagem</label>
+                    <input type="url" id="passeioImagem" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>O que está incluso</label>
+                    <input type="text" id="passeioIncluso" placeholder="Ex: Almoço, Equipamento" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="form-modal" id="comboModal">
+        <div class="form-modal-content">
+            <div class="form-modal-header">
+                <h2 id="comboModalTitle">Novo Combo</h2>
+                <button class="form-modal-close" onclick="closeModal('comboModal')">&times;</button>
+            </div>
+            <form id="comboForm">
+                <input type="hidden" id="comboId">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Nome</label>
+                    <input type="text" id="comboNome" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Descrição</label>
+                    <textarea id="comboDescricao" rows="2" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;"></textarea>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div class="form-group">
+                        <label>Preço (R$)</label>
+                        <input type="number" id="comboPreco" step="0.01" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Preço Original (R$)</label>
+                        <input type="number" id="comboPrecoOriginal" step="0.01" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div class="form-group">
+                        <label>Duração</label>
+                        <input type="text" id="comboDuracao" placeholder="Ex: 2 Dias" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Economia (R$)</label>
+                        <input type="number" id="comboEconomia" step="0.01" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>URL da Imagem</label>
+                    <input type="url" id="comboImagem" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label style="display: flex; align-items: center; gap: 8px;">
+                        <input type="checkbox" id="comboDestaque">
+                        Combo em Destaque
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Passeios do Combo</label>
+                    <div id="comboPasseiosList" style="max-height: 150px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; padding: 12px;"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Salvar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="form-modal" id="dataModal">
+        <div class="form-modal-content">
+            <div class="form-modal-header">
+                <h2>Adicionar Data</h2>
+                <button class="form-modal-close" onclick="closeModal('dataModal')">&times;</button>
+            </div>
+            <form id="dataForm">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Data</label>
+                    <input type="date" id="dataData" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Vagas</label>
+                    <input type="number" id="dataVagas" value="20" min="1" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        let allPasseios = [];
+
+        document.querySelectorAll('.admin-nav a[data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                
+                document.querySelectorAll('.admin-nav a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                document.querySelectorAll('.admin-section').forEach(s => s.style.display = 'none');
+                document.getElementById(section).style.display = 'block';
+                
+                loadSectionData(section);
+            });
+        });
+
+        async function loadSectionData(section) {
+            switch(section) {
+                case 'dashboard':
+                    await loadDashboard();
+                    break;
+                case 'passeios':
+                    await loadPasseios();
+                    break;
+                case 'combos':
+                    await loadCombos();
+                    break;
+                case 'reservas':
+                    await loadReservas();
+                    break;
+                case 'datas':
+                    await loadDatas();
+                    break;
+                case 'config':
+                    await loadConfig();
+                    break;
+            }
+        }
+
+        async function loadDashboard() {
+            const [passeios, combos, reservas] = await Promise.all([
+                API.getPasseios(),
+                API.getCombos(),
+                API.getReservas()
+            ]);
+
+            allPasseios = passeios;
+            
+            document.getElementById('statPasseios').textContent = passeios.length;
+            document.getElementById('statCombos').textContent = combos.length;
+            document.getElementById('statReservas').textContent = reservas.length;
+            
+            const receita = reservas
+                .filter(r => r.status_pagamento === 'pago')
+                .reduce((sum, r) => sum + r.valor_total, 0);
+            document.getElementById('statReceita').textContent = `R$ ${receita.toFixed(2)}`;
+
+            const ultimas = reservas.slice(0, 5);
+            document.getElementById('ultimasReservas').innerHTML = ultimas.map(r => `
+                <tr>
+                    <td><strong>${r.codigo}</strong></td>
+                    <td>${r.nome_cliente}</td>
+                    <td>${r.item_nome}</td>
+                    <td>${formatDate(r.data_passeio)}</td>
+                    <td>R$ ${r.valor_total.toFixed(2)}</td>
+                    <td><span class="status-badge ${r.status_pagamento}">${r.status_pagamento.toUpperCase()}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadPasseios() {
+            const passeios = await API.getPasseios();
+            allPasseios = passeios;
+            document.getElementById('passeiosList').innerHTML = passeios.map(p => `
+                <tr>
+                    <td><strong>${p.nome}</strong></td>
+                    <td>${p.duracao || '-'}</td>
+                    <td>R$ ${p.preco.toFixed(2)}</td>
+                    <td>⭐ ${p.avaliacao || 5.0}</td>
+                    <td>
+                        <button class="action-btn edit" onclick="editPasseio(${p.id})">Editar</button>
+                        <button class="action-btn delete" onclick="deletePasseio(${p.id})">Excluir</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadCombos() {
+            const combos = await API.getCombos();
+            document.getElementById('combosList').innerHTML = combos.map(c => `
+                <tr>
+                    <td><strong>${c.nome}</strong></td>
+                    <td>${c.passeios ? c.passeios.length : 0} passeios</td>
+                    <td>R$ ${c.preco.toFixed(2)}</td>
+                    <td>${c.economia ? `R$ ${c.economia.toFixed(2)}` : '-'}</td>
+                    <td>
+                        <button class="action-btn edit" onclick="editCombo(${c.id})">Editar</button>
+                        <button class="action-btn delete" onclick="deleteCombo(${c.id})">Excluir</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadReservas() {
+            const reservas = await API.getReservas();
+            document.getElementById('reservasList').innerHTML = reservas.map(r => `
+                <tr>
+                    <td><strong>${r.codigo}</strong></td>
+                    <td>${r.nome_cliente}</td>
+                    <td>${r.telefone}</td>
+                    <td>${r.item_nome}</td>
+                    <td>${formatDate(r.data_passeio)}</td>
+                    <td>${r.adultos}A ${r.criancas > 0 ? `+ ${r.criancas}C` : ''}</td>
+                    <td>R$ ${r.valor_total.toFixed(2)}</td>
+                    <td>${r.forma_pagamento?.toUpperCase() || '-'}</td>
+                    <td><span class="status-badge ${r.status_pagamento}">${r.status_pagamento.toUpperCase()}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadDatas() {
+            const datas = await API.getDatasDisponiveis();
+            document.getElementById('datasList').innerHTML = datas.map(d => `
+                <tr>
+                    <td>${formatDate(d.data)}</td>
+                    <td>${d.vagas} vagas</td>
+                    <td>
+                        <button class="action-btn delete" onclick="deleteData(${d.id})">Excluir</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadConfig() {
+            const config = await API.getConfiguracao();
+            document.getElementById('configNome').value = config.nome_empresa || '';
+            document.getElementById('configWhatsapp').value = config.whatsapp_admin || '';
+            document.getElementById('configDesconto').value = config.desconto_pix || 5;
+        }
+
+        function openPasseioModal(passeio = null) {
+            document.getElementById('passeioModalTitle').textContent = passeio ? 'Editar Passeio' : 'Novo Passeio';
+            document.getElementById('passeioId').value = passeio?.id || '';
+            document.getElementById('passeioNome').value = passeio?.nome || '';
+            document.getElementById('passeioDescCurta').value = passeio?.descricao_curta || '';
+            document.getElementById('passeioDescricao').value = passeio?.descricao || '';
+            document.getElementById('passeioPreco').value = passeio?.preco || '';
+            document.getElementById('passeioPrecoOriginal').value = passeio?.preco_original || '';
+            document.getElementById('passeioDuracao').value = passeio?.duracao || '';
+            document.getElementById('passeioMaxPessoas').value = passeio?.max_pessoas || 10;
+            document.getElementById('passeioImagem').value = passeio?.imagem || '';
+            document.getElementById('passeioIncluso').value = passeio?.incluso || '';
+            document.getElementById('passeioModal').classList.add('active');
+        }
+
+        async function editPasseio(id) {
+            const passeio = await API.getPasseio(id);
+            openPasseioModal(passeio);
+        }
+
+        async function deletePasseio(id) {
+            if (confirm('Tem certeza que deseja excluir este passeio?')) {
+                await API.deletarPasseio(id);
+                loadPasseios();
+            }
+        }
+
+        async function openComboModal(combo = null) {
+            const passeios = await API.getPasseios();
+            document.getElementById('comboPasseiosList').innerHTML = passeios.map(p => `
+                <label style="display: block; padding: 8px 0;">
+                    <input type="checkbox" name="comboPasseios" value="${p.id}" 
+                           ${combo?.passeios?.some(cp => cp.id === p.id) ? 'checked' : ''}>
+                    ${p.nome}
+                </label>
+            `).join('');
+
+            document.getElementById('comboModalTitle').textContent = combo ? 'Editar Combo' : 'Novo Combo';
+            document.getElementById('comboId').value = combo?.id || '';
+            document.getElementById('comboNome').value = combo?.nome || '';
+            document.getElementById('comboDescricao').value = combo?.descricao || '';
+            document.getElementById('comboPreco').value = combo?.preco || '';
+            document.getElementById('comboPrecoOriginal').value = combo?.preco_original || '';
+            document.getElementById('comboDuracao').value = combo?.duracao || '';
+            document.getElementById('comboEconomia').value = combo?.economia || '';
+            document.getElementById('comboImagem').value = combo?.imagem || '';
+            document.getElementById('comboDestaque').checked = combo?.destaque || false;
+            document.getElementById('comboModal').classList.add('active');
+        }
+
+        async function editCombo(id) {
+            const combo = await API.getCombo(id);
+            openComboModal(combo);
+        }
+
+        async function deleteCombo(id) {
+            if (confirm('Tem certeza que deseja excluir este combo?')) {
+                await API.deletarCombo(id);
+                loadCombos();
+            }
+        }
+
+        function openDataModal() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('dataData').valueAsDate = tomorrow;
+            document.getElementById('dataVagas').value = 20;
+            document.getElementById('dataModal').classList.add('active');
+        }
+
+        async function deleteData(id) {
+            if (confirm('Tem certeza que deseja excluir esta data?')) {
+                await API.deletarDataDisponivel(id);
+                loadDatas();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        document.getElementById('passeioForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('passeioId').value;
+            const data = {
+                nome: document.getElementById('passeioNome').value,
+                descricao: document.getElementById('passeioDescricao').value,
+                descricao_curta: document.getElementById('passeioDescCurta').value,
+                preco: parseFloat(document.getElementById('passeioPreco').value),
+                preco_original: document.getElementById('passeioPrecoOriginal').value ? parseFloat(document.getElementById('passeioPrecoOriginal').value) : null,
+                duracao: document.getElementById('passeioDuracao').value,
+                max_pessoas: parseInt(document.getElementById('passeioMaxPessoas').value),
+                imagem: document.getElementById('passeioImagem').value,
+                incluso: document.getElementById('passeioIncluso').value
+            };
+
+            if (id) {
+                await API.atualizarPasseio(id, data);
+            } else {
+                await API.criarPasseio(data);
+            }
+
+            closeModal('passeioModal');
+            loadPasseios();
+        });
+
+        document.getElementById('comboForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('comboId').value;
+            const passeioCheckboxes = document.querySelectorAll('input[name="comboPasseios"]:checked');
+            const passeioIds = Array.from(passeioCheckboxes).map(cb => parseInt(cb.value));
+
+            const data = {
+                nome: document.getElementById('comboNome').value,
+                descricao: document.getElementById('comboDescricao').value,
+                preco: parseFloat(document.getElementById('comboPreco').value),
+                preco_original: document.getElementById('comboPrecoOriginal').value ? parseFloat(document.getElementById('comboPrecoOriginal').value) : null,
+                duracao: document.getElementById('comboDuracao').value,
+                economia: document.getElementById('comboEconomia').value ? parseFloat(document.getElementById('comboEconomia').value) : null,
+                imagem: document.getElementById('comboImagem').value,
+                destaque: document.getElementById('comboDestaque').checked,
+                passeio_ids: passeioIds
+            };
+
+            if (id) {
+                await API.atualizarCombo(id, data);
+            } else {
+                await API.criarCombo(data);
+            }
+
+            closeModal('comboModal');
+            loadCombos();
+        });
+
+        document.getElementById('dataForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                data: document.getElementById('dataData').value,
+                vagas: parseInt(document.getElementById('dataVagas').value)
+            };
+
+            await API.criarDataDisponivel(data);
+            closeModal('dataModal');
+            loadDatas();
+        });
+
+        document.getElementById('configForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                nome_empresa: document.getElementById('configNome').value,
+                whatsapp_admin: document.getElementById('configWhatsapp').value,
+                desconto_pix: parseFloat(document.getElementById('configDesconto').value)
+            };
+
+            await API.atualizarConfiguracao(data);
+            alert('Configurações salvas com sucesso!');
+        });
+
+        document.querySelectorAll('.form-modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>

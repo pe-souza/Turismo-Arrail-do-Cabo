@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento - VillaMaravilha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <span>Villa</span>Maravilha
+            </a>
+            <div class="header-actions">
+                <span style="display: flex; align-items: center; gap: 8px; color: var(--success); font-size: 14px;">
+                    🔒 Ambiente Seguro
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <section style="padding: 100px 20px 60px;">
+        <div class="container">
+            <a href="/agendar" style="color: var(--secondary); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px;">
+                ← Voltar
+            </a>
+            <h1 style="font-size: 32px; margin-bottom: 8px;">Finalizar Pagamento</h1>
+            <p style="color: var(--text-gray);">Complete seus dados para garantir suas férias dos sonhos.</p>
+
+            <div class="booking-layout" style="margin-top: 32px;">
+                <div class="booking-main">
+                    <form id="paymentForm">
+                        <div class="form-section">
+                            <h3><span class="step-badge">1</span> Dados do Viajante</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome Completo</label>
+                                    <input type="text" id="nome" placeholder="Como no documento" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>E-mail</label>
+                                    <input type="email" id="email" placeholder="seu@email.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Celular / WhatsApp</label>
+                                <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><span class="step-badge">2</span> Forma de Pagamento</h3>
+                            <div class="payment-methods">
+                                <div class="payment-method selected" onclick="selectPayment('pix', this)">
+                                    <span class="payment-discount">-5% OFF</span>
+                                    <div class="payment-method-icon">📱</div>
+                                    <div class="payment-method-name">PIX</div>
+                                    <div class="payment-method-desc">Aprovação imediata</div>
+                                </div>
+                                <div class="payment-method" onclick="selectPayment('cartao', this)">
+                                    <div class="payment-method-icon">💳</div>
+                                    <div class="payment-method-name">Cartão de Crédito</div>
+                                    <div class="payment-method-desc">Até 3x sem juros</div>
+                                </div>
+                            </div>
+
+                            <div id="cardFields" style="display: none; margin-top: 20px;">
+                                <div class="form-group">
+                                    <label>Número do Cartão</label>
+                                    <input type="text" placeholder="0000 0000 0000 0000">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Validade</label>
+                                        <input type="text" placeholder="MM/AA">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CVV</label>
+                                        <input type="text" placeholder="123">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nome no Cartão</label>
+                                    <input type="text" placeholder="IGUAL NO CARTÃO">
+                                </div>
+                                <div class="form-group">
+                                    <label>Parcelamento</label>
+                                    <select id="parcelamento">
+                                        <option value="1">1x sem juros</option>
+                                        <option value="2">2x sem juros</option>
+                                        <option value="3">3x sem juros</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="pixInfo" style="margin-top: 20px; background: var(--bg-light); padding: 20px; border-radius: var(--radius);">
+                                <p style="font-size: 14px; color: var(--text-gray);">
+                                    Ao clicar em "Pagar", você receberá o código PIX para copiar e colar no seu banco.
+                                    O pagamento é confirmado em segundos!
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" id="payButton">
+                            🔒 Pagar R$ <span id="payAmount">0,00</span>
+                        </button>
+
+                        <p style="text-align: center; font-size: 12px; color: var(--text-gray); margin-top: 16px;">
+                            Ao clicar em pagar, você concorda com nossos <a href="#" style="color: var(--secondary);">Termos de Uso</a> e <a href="#" style="color: var(--secondary);">Política de Cancelamento</a>.
+                        </p>
+                    </form>
+                </div>
+
+                <div class="booking-sidebar">
+                    <div class="summary-card">
+                        <img id="summaryImage" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" 
+                             style="width: 100%; height: 150px; object-fit: cover; border-radius: var(--radius); margin-bottom: 16px;">
+                        <h3 class="summary-title" id="summaryTitle">Carregando...</h3>
+                        
+                        <div class="summary-item">
+                            <div class="summary-item-icon">📅</div>
+                            <div>
+                                <div class="summary-item-label">DATA</div>
+                                <div class="summary-item-value" id="summaryDate">-</div>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-item-icon">👥</div>
+                            <div>
+                                <div class="summary-item-label">PASSAGEIROS</div>
+                                <div class="summary-item-value" id="summaryPassengers">-</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: var(--text-gray);">Subtotal</span>
+                                <span id="subtotal">R$ 0,00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;" id="descontoRow">
+                                <span style="color: var(--success);">Desconto PIX (5%)</span>
+                                <span style="color: var(--success);" id="desconto">- R$ 0,00</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; margin-top: 16px;">
+                                <span>Total a pagar</span>
+                                <span style="color: var(--primary);" id="totalFinal">R$ 0,00</span>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(34, 197, 94, 0.1); padding: 12px; border-radius: var(--radius); margin-top: 16px; font-size: 12px; color: var(--success);">
+                            ✓ Cancelamento grátis até 48h antes do check-in
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: var(--bg-white); padding: 20px;">
+        <div class="container" style="text-align: center;">
+            <div style="display: flex; justify-content: center; gap: 24px; margin-bottom: 12px;">
+                <span style="font-size: 24px;">💳</span>
+                <span style="font-size: 24px;">📱</span>
+                <span style="font-size: 24px;">🔒</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-gray);">© 2024 VillaMaravilha. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        let paymentData = {
+            metodo: 'pix',
+            data: null,
+            tipo: null,
+            itemId: null,
+            itemNome: null,
+            adultos: 2,
+            criancas: 0,
+            subtotal: 0,
+            total: 0
+        };
+
+        function initPayment() {
+            const params = new URLSearchParams(window.location.search);
+            paymentData.data = params.get('data');
+            paymentData.tipo = params.get('tipo');
+            paymentData.itemId = params.get('id');
+            paymentData.itemNome = params.get('nome');
+            paymentData.adultos = parseInt(params.get('adultos')) || 2;
+            paymentData.criancas = parseInt(params.get('criancas')) || 0;
+            paymentData.subtotal = parseFloat(params.get('total')) || 0;
+
+            document.getElementById('summaryTitle').textContent = paymentData.itemNome || 'Passeio';
+            
+            if (paymentData.data) {
+                const date = new Date(paymentData.data + 'T12:00:00');
+                document.getElementById('summaryDate').textContent = date.toLocaleDateString('pt-BR', { 
+                    day: '2-digit', 
+                    month: 'short', 
+                    year: 'numeric' 
+                });
+            }
+
+            let passengersText = `${paymentData.adultos} Adulto${paymentData.adultos > 1 ? 's' : ''}`;
+            if (paymentData.criancas > 0) {
+                passengersText += `, ${paymentData.criancas} Criança${paymentData.criancas > 1 ? 's' : ''}`;
+            }
+            document.getElementById('summaryPassengers').textContent = passengersText;
+
+            updateTotals();
+        }
+
+        function selectPayment(metodo, el) {
+            paymentData.metodo = metodo;
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            el.classList.add('selected');
+            
+            document.getElementById('cardFields').style.display = metodo === 'cartao' ? 'block' : 'none';
+            document.getElementById('pixInfo').style.display = metodo === 'pix' ? 'block' : 'none';
+            
+            updateTotals();
+        }
+
+        function updateTotals() {
+            const desconto = paymentData.metodo === 'pix' ? paymentData.subtotal * 0.05 : 0;
+            paymentData.total = paymentData.subtotal - desconto;
+
+            document.getElementById('subtotal').textContent = `R$ ${paymentData.subtotal.toFixed(2)}`;
+            document.getElementById('desconto').textContent = `- R$ ${desconto.toFixed(2)}`;
+            document.getElementById('descontoRow').style.display = paymentData.metodo === 'pix' ? 'flex' : 'none';
+            document.getElementById('totalFinal').textContent = `R$ ${paymentData.total.toFixed(2)}`;
+            document.getElementById('payAmount').textContent = paymentData.total.toFixed(2);
+        }
+
+        document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+
+            if (!nome || !email || !telefone) {
+                alert('Por favor, preencha todos os campos.');
+                return;
+            }
+
+            const btn = document.getElementById('payButton');
+            btn.disabled = true;
+            btn.innerHTML = '⏳ Processando...';
+
+            try {
+                const reserva = await API.criarReserva({
+                    nome_cliente: nome,
+                    email: email,
+                    telefone: telefone,
+                    data_passeio: paymentData.data,
+                    adultos: paymentData.adultos,
+                    criancas: paymentData.criancas,
+                    tipo_item: paymentData.tipo,
+                    item_id: parseInt(paymentData.itemId),
+                    item_nome: paymentData.itemNome,
+                    valor_total: paymentData.total,
+                    forma_pagamento: paymentData.metodo
+                });
+
+                await API.confirmarReserva(reserva.id);
+
+                const params = new URLSearchParams({
+                    codigo: reserva.codigo,
+                    nome: nome,
+                    passeio: paymentData.itemNome,
+                    data: paymentData.data,
+                    adultos: paymentData.adultos,
+                    criancas: paymentData.criancas,
+                    total: paymentData.total,
+                    telefone: telefone
+                });
+                window.location.href = `/confirmacao?${params.toString()}`;
+            } catch (error) {
+                console.error('Erro ao processar pagamento:', error);
+                alert('Erro ao processar pagamento. Tente novamente.');
+                btn.disabled = false;
+                btn.innerHTML = `🔒 Pagar R$ ${paymentData.total.toFixed(2)}`;
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', initPayment);
+    </script>
+</body>
+</html>

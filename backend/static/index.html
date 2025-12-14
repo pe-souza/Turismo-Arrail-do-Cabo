@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VillaMaravilha - Passeios Turísticos em Arraial do Cabo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <span>Villa</span>Maravilha
+            </a>
+            <nav>
+                <a href="/" class="active">Home</a>
+                <a href="/passeios">Passeios</a>
+                <a href="/combos">Combos</a>
+                <a href="/admin">Admin</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/agendar" class="btn btn-primary">Reservar Agora</a>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">VERÃO 2024</span>
+                <h1>Neste verão,<br><span>viva mais</span> do que você imagina.</h1>
+                <p>Desfrute das melhores praias e experiências únicas com conforto e segurança. Seu paraíso espera por você.</p>
+                <div class="hero-buttons">
+                    <a href="/passeios" class="btn btn-primary btn-lg">Saiba mais →</a>
+                    <a href="/combos" class="btn btn-outline btn-lg">Ver Combos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="search-box">
+            <form class="search-form" id="searchForm">
+                <div class="form-group">
+                    <label>Destino</label>
+                    <input type="text" placeholder="Arraial do Cabo" value="Arraial do Cabo" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" id="searchDate">
+                </div>
+                <div class="form-group">
+                    <label>Passageiros</label>
+                    <select>
+                        <option>2 Adultos</option>
+                        <option>1 Adulto</option>
+                        <option>3 Adultos</option>
+                        <option>4 Adultos</option>
+                    </select>
+                </div>
+                <a href="/passeios" class="btn btn-secondary">🔍 Buscar</a>
+            </form>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Por que escolher a Villa?</span>
+                <h2 class="section-title">Sua viagem, sem preocupações</h2>
+                <p class="section-subtitle">Cuidamos de todos os detalhes para que você só precise se preocupar em aproveitar cada momento.</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Segurança Total</h3>
+                    <p>Guias certificados e parceiros verificados para garantir sua tranquilidade durante todo o passeio.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Tudo no Celular</h3>
+                    <p>Vouchers digitais e confirmação instantânea. Nada de impressões ou preocupações.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Pagamento Fácil</h3>
+                    <p>Parcele em até 12x no cartão ou ganhe desconto no PIX. Processo 100% online e seguro.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Suporte 24/7</h3>
+                    <p>Nossa equipe está sempre pronta para ajudar, antes, durante e após sua experiência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-white);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Passeios em Alta</h2>
+                <p class="section-subtitle">Descubra os lugares que todo mundo está amando visitar.</p>
+            </div>
+            <div class="passeios-grid" id="passeiosDestaque"></div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="/passeios" class="btn btn-outline btn-lg">Ver todos os passeios →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Pronto para viver o extraordinário?</h2>
+                <p>Não deixe para depois. As melhores memórias da sua vida estão a um clique de distância.</p>
+                <a href="/agendar" class="btn btn-primary btn-lg">Planejar Minha Viagem</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo"><span>Villa</span>Maravilha</div>
+                    <p>Conectando você às melhores experiências de verão com conforto, segurança e muita diversão.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Empresa</h4>
+                    <a href="#">Sobre Nós</a>
+                    <a href="#">Carreiras</a>
+                    <a href="#">Imprensa</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Suporte</h4>
+                    <a href="#">Central de Ajuda</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Política de Privacidade</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contato</h4>
+                    <a href="#">contato@villamaravilha.com</a>
+                    <a href="#">+55 (22) 99999-9999</a>
+                    <a href="#">Arraial do Cabo, RJ</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 VillaMaravilha Turismo. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const passeios = await API.getPasseios();
+            const container = document.getElementById('passeiosDestaque');
+            const destaques = passeios.slice(0, 3);
+            container.innerHTML = destaques.map(p => createPasseioCard(p)).join('');
+        });
+    </script>
+</body>
+</html>

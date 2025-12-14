@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combos - VillaMaravilha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <span>Villa</span>Maravilha
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/passeios">Passeios</a>
+                <a href="/combos" class="active">Combos</a>
+                <a href="/admin">Admin</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/agendar" class="btn btn-primary">Reservar</a>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <span class="hero-badge">OFERTAS EXCLUSIVAS</span>
+            <h1 style="font-style: italic;">Viva Mais por Menos</h1>
+            <p>Selecionamos as melhores experiências do paraíso para você. Combine passeios e garanta memórias inesquecíveis com preços especiais.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossos Combos Favoritos</h2>
+                <p class="section-subtitle">Economize até 30% reservando pacotes completos.</p>
+            </div>
+            <div class="passeios-grid" id="combosGrid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="loading"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-white);">
+        <div class="container">
+            <div class="cta-section">
+                <h2 style="font-style: italic;">Quer montar seu próprio roteiro?</h2>
+                <p>Personalize sua experiência escolhendo exatamente o que você quer fazer. Oferecemos descontos progressivos a partir de 3 passeios.</p>
+                <a href="/agendar" class="btn btn-outline btn-lg" style="background: white; color: var(--secondary);">Personalizar Combo</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Dúvidas Frequentes</h2>
+            </div>
+            <div style="max-width: 700px; margin: 0 auto;">
+                <details style="background: var(--bg-white); padding: 20px; border-radius: var(--radius); margin-bottom: 12px; cursor: pointer;">
+                    <summary style="font-weight: 600;">Posso alterar a data dos passeios individualmente?</summary>
+                    <p style="margin-top: 12px; color: var(--text-gray);">Sim! Após a compra do combo, você pode escolher datas diferentes para cada passeio, respeitando a disponibilidade.</p>
+                </details>
+                <details style="background: var(--bg-white); padding: 20px; border-radius: var(--radius); margin-bottom: 12px; cursor: pointer;">
+                    <summary style="font-weight: 600;">O cancelamento é gratuito?</summary>
+                    <p style="margin-top: 12px; color: var(--text-gray);">Cancelamentos até 48h antes do primeiro passeio são gratuitos. Após esse prazo, podem ser aplicadas taxas.</p>
+                </details>
+                <details style="background: var(--bg-white); padding: 20px; border-radius: var(--radius); margin-bottom: 12px; cursor: pointer;">
+                    <summary style="font-weight: 600;">Como funciona o desconto do combo?</summary>
+                    <p style="margin-top: 12px; color: var(--text-gray);">O desconto é aplicado automaticamente sobre o valor total dos passeios individuais. Quanto mais passeios, maior a economia!</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo"><span>Villa</span>Maravilha</div>
+                    <p>Criando memórias inesquecíveis em Arraial do Cabo desde 2010.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Empresa</h4>
+                    <a href="#">Sobre nós</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Carreiras</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Ajuda</h4>
+                    <a href="#">Fale Conosco</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Siga-nos</h4>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 VillaMaravilha. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        async function loadCombos() {
+            const combos = await API.getCombos();
+            const container = document.getElementById('combosGrid');
+            container.innerHTML = combos.map(combo => `
+                <div class="combo-card ${combo.destaque ? 'destaque' : ''}">
+                    ${combo.destaque ? '<span class="combo-badge">O MAIS VANTAJOSO</span>' : ''}
+                    <span class="combo-duration">${combo.duracao || '1 Dia'}</span>
+                    <div class="combo-image">
+                        <img src="${combo.imagem || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800'}" alt="${combo.nome}">
+                    </div>
+                    <h3 class="combo-title">${combo.nome}</h3>
+                    <div class="combo-items">
+                        ${combo.passeios ? combo.passeios.map(p => `<div class="combo-item">${p.nome}</div>`).join('') : `<div class="combo-item">${combo.descricao || 'Pacote completo'}</div>`}
+                    </div>
+                    <div class="combo-pricing">
+                        ${combo.preco_original ? `
+                            <div class="combo-original">
+                                <del>R$ ${combo.preco_original.toFixed(2)}</del>
+                                <span>Economize R$ ${(combo.economia || (combo.preco_original - combo.preco)).toFixed(2)}</span>
+                            </div>
+                        ` : ''}
+                        <div class="combo-price">R$ ${combo.preco.toFixed(2)} <small>/pessoa</small></div>
+                        <a href="/agendar?tipo=combo&id=${combo.id}" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Quero Este Combo</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCombos);
+    </script>
+</body>
+</html>

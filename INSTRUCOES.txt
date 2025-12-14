@@ -1,0 +1,230 @@
+================================================================================
+                    VILLAMARAVILHA - SISTEMA DE PASSEIOS TURISTICOS
+                         INSTRUCOES DE INSTALACAO E EXECUCAO
+================================================================================
+
+Este documento contem todas as instrucoes necessarias para instalar e executar
+o projeto localmente.
+
+--------------------------------------------------------------------------------
+1. REQUISITOS DO SISTEMA
+--------------------------------------------------------------------------------
+
+- Python 3.11 ou superior
+- pip (gerenciador de pacotes Python)
+- Navegador web moderno (Chrome, Firefox, Safari, Edge)
+
+--------------------------------------------------------------------------------
+2. ESTRUTURA DO PROJETO
+--------------------------------------------------------------------------------
+
+villamaravilha/
+├── backend/
+│   ├── main.py              # Arquivo principal do servidor FastAPI
+│   ├── database.py          # Configuracao do banco de dados
+│   ├── models.py            # Modelos SQLAlchemy
+│   ├── schemas.py           # Schemas Pydantic para validacao
+│   ├── seed_data.py         # Script para popular banco com dados de exemplo
+│   └── static/              # Arquivos estaticos do frontend
+│       ├── css/
+│       │   └── styles.css   # Estilos do site
+│       ├── js/
+│       │   └── app.js       # JavaScript principal
+│       ├── index.html       # Pagina inicial
+│       ├── passeios.html    # Listagem de passeios
+│       ├── combos.html      # Pagina de combos
+│       ├── agendar.html     # Fluxo de agendamento
+│       ├── pagamento.html   # Pagina de pagamento
+│       ├── confirmacao.html # Confirmacao de reserva
+│       └── admin.html       # Painel administrativo
+├── requirements.txt         # Dependencias Python
+├── .env.example            # Exemplo de variaveis de ambiente
+└── INSTRUCOES.txt          # Este arquivo
+
+--------------------------------------------------------------------------------
+3. INSTALACAO
+--------------------------------------------------------------------------------
+
+3.1 Criar ambiente virtual (recomendado):
+
+    # No Windows:
+    python -m venv venv
+    venv\Scripts\activate
+
+    # No Linux/Mac:
+    python3 -m venv venv
+    source venv/bin/activate
+
+3.2 Instalar dependencias:
+
+    pip install -r requirements.txt
+
+    Dependencias principais:
+    - fastapi==0.109.0      (Framework web)
+    - uvicorn==0.27.0       (Servidor ASGI)
+    - sqlalchemy==2.0.25    (ORM para banco de dados)
+    - pydantic==2.5.3       (Validacao de dados)
+    - python-multipart      (Upload de arquivos)
+    - python-dotenv         (Variaveis de ambiente)
+
+--------------------------------------------------------------------------------
+4. CONFIGURACAO DE VARIAVEIS DE AMBIENTE (opcional)
+--------------------------------------------------------------------------------
+
+Crie um arquivo .env na raiz do projeto (ou copie de .env.example):
+
+    DATABASE_URL=sqlite:///./villamaravilha.db
+
+Para usar PostgreSQL ao inves de SQLite:
+
+    DATABASE_URL=postgresql://usuario:senha@localhost:5432/villamaravilha
+
+--------------------------------------------------------------------------------
+5. POPULAR BANCO DE DADOS COM DADOS DE EXEMPLO
+--------------------------------------------------------------------------------
+
+Para inserir passeios, combos e datas de exemplo:
+
+    cd backend
+    python seed_data.py
+
+Este comando criara:
+- 8 passeios turisticos
+- 3 combos promocionais
+- 30 dias de datas disponiveis
+- Configuracoes padrao
+
+--------------------------------------------------------------------------------
+6. EXECUTAR O SERVIDOR
+--------------------------------------------------------------------------------
+
+Navegue ate a pasta backend e execute:
+
+    cd backend
+    python main.py
+
+Ou usando uvicorn diretamente:
+
+    cd backend
+    uvicorn main:app --host 0.0.0.0 --port 5000 --reload
+
+O servidor estara disponivel em: http://localhost:5000
+
+--------------------------------------------------------------------------------
+7. ACESSAR O SISTEMA
+--------------------------------------------------------------------------------
+
+Paginas principais:
+- Home:            http://localhost:5000/
+- Passeios:        http://localhost:5000/passeios
+- Combos:          http://localhost:5000/combos
+- Agendar:         http://localhost:5000/agendar
+- Admin:           http://localhost:5000/admin
+
+API (endpoints):
+- GET  /api/passeios           Lista passeios
+- POST /api/passeios           Criar passeio
+- GET  /api/combos             Lista combos
+- POST /api/combos             Criar combo
+- GET  /api/datas-disponiveis  Lista datas
+- POST /api/reservas           Criar reserva
+- GET  /api/configuracao       Ver configuracoes
+
+Documentacao da API (Swagger):
+- http://localhost:5000/docs
+
+--------------------------------------------------------------------------------
+8. PAINEL ADMINISTRATIVO
+--------------------------------------------------------------------------------
+
+Acesse: http://localhost:5000/admin
+
+Funcionalidades:
+- Dashboard com estatisticas
+- Gerenciar passeios (criar, editar, excluir)
+- Gerenciar combos
+- Visualizar reservas
+- Gerenciar datas disponiveis
+- Configurar WhatsApp e desconto PIX
+
+--------------------------------------------------------------------------------
+9. INTEGRACAO WHATSAPP
+--------------------------------------------------------------------------------
+
+Configure o numero de WhatsApp do administrador no painel admin.
+Formato: codigo do pais + DDD + numero
+Exemplo: 5522999999999
+
+Apos confirmacao do pagamento, o sistema gera links para envio automatico
+de mensagens via WhatsApp para:
+- Cliente (com detalhes da reserva)
+- Administrador (notificacao de nova reserva)
+
+--------------------------------------------------------------------------------
+10. BANCO DE DADOS
+--------------------------------------------------------------------------------
+
+O projeto usa SQLite por padrao (arquivo villamaravilha.db na pasta backend).
+
+Justificativa da escolha:
+- Nao requer instalacao separada de servidor
+- Perfeito para desenvolvimento e projetos de pequeno/medio porte
+- Facil backup (basta copiar o arquivo .db)
+- Pode ser migrado para PostgreSQL facilmente
+
+Para visualizar o banco de dados, use ferramentas como:
+- DB Browser for SQLite
+- DBeaver
+- SQLite CLI
+
+--------------------------------------------------------------------------------
+11. TECNOLOGIAS UTILIZADAS
+--------------------------------------------------------------------------------
+
+Backend:
+- Python 3.11
+- FastAPI (framework web moderno e rapido)
+- SQLAlchemy (ORM)
+- Pydantic (validacao)
+- Uvicorn (servidor ASGI)
+
+Frontend:
+- HTML5 semantico
+- CSS3 moderno (Flexbox, Grid, CSS Variables)
+- JavaScript ES6+ (vanilla, sem frameworks)
+- Design responsivo (mobile-first)
+
+Banco de Dados:
+- SQLite (desenvolvimento)
+- Compativel com PostgreSQL (producao)
+
+--------------------------------------------------------------------------------
+12. RESOLUCAO DE PROBLEMAS
+--------------------------------------------------------------------------------
+
+Erro: "ModuleNotFoundError"
+-> Certifique-se de que o ambiente virtual esta ativado
+-> Execute: pip install -r requirements.txt
+
+Erro: "Address already in use"
+-> Outra aplicacao esta usando a porta 5000
+-> Encerre o processo ou use outra porta: --port 8000
+
+Erro: "No such file or directory: static/index.html"
+-> Certifique-se de estar executando a partir da pasta backend
+
+Banco de dados vazio:
+-> Execute: python seed_data.py
+
+--------------------------------------------------------------------------------
+13. SUPORTE
+--------------------------------------------------------------------------------
+
+Em caso de duvidas ou problemas:
+- Verifique os logs do servidor no terminal
+- Acesse a documentacao da API em /docs
+- Consulte a documentacao oficial do FastAPI: https://fastapi.tiangolo.com
+
+================================================================================
+                          FIM DAS INSTRUCOES
+================================================================================

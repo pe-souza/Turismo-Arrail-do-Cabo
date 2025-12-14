@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passeios - VillaMaravilha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <span>Villa</span>Maravilha
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/passeios" class="active">Passeios</a>
+                <a href="/combos">Combos</a>
+                <a href="/admin">Admin</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/agendar" class="btn btn-primary">Reservar</a>
+            </div>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Explore Nossas Experiências</h1>
+            <p>Descubra as belezas naturais e culturais de Arraial do Cabo. Selecionamos os melhores roteiros para suas férias serem inesquecíveis.</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="filters">
+            <div class="filter-input">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar passeio...">
+            </div>
+            <div class="filter-select">
+                <select id="categoryFilter">
+                    <option value="">Todas as categorias</option>
+                    <option value="aquatico">Aquático</option>
+                    <option value="aventura">Aventura</option>
+                    <option value="cultural">Cultural</option>
+                </select>
+            </div>
+            <div class="filter-select">
+                <select id="durationFilter">
+                    <option value="">Qualquer duração</option>
+                    <option value="curto">Até 3 horas</option>
+                    <option value="medio">3 a 6 horas</option>
+                    <option value="longo">Mais de 6 horas</option>
+                </select>
+            </div>
+            <button class="btn btn-secondary" onclick="filterPasseios()">Buscar</button>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="passeios-grid" id="passeiosGrid">
+                <div class="loading"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo"><span>Villa</span>Maravilha</div>
+                    <p>Criando memórias inesquecíveis em Arraial do Cabo desde 2010.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Empresa</h4>
+                    <a href="#">Sobre nós</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Carreiras</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Ajuda</h4>
+                    <a href="#">Fale Conosco</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Siga-nos</h4>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 VillaMaravilha. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        let allPasseios = [];
+
+        async function loadPasseios() {
+            allPasseios = await API.getPasseios();
+            renderPasseios(allPasseios);
+        }
+
+        function renderPasseios(passeios) {
+            const container = document.getElementById('passeiosGrid');
+            if (passeios.length === 0) {
+                container.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">Nenhum passeio encontrado.</p>';
+                return;
+            }
+            container.innerHTML = passeios.map(p => createPasseioCard(p)).join('');
+        }
+
+        function filterPasseios() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allPasseios.filter(p => 
+                p.nome.toLowerCase().includes(search) || 
+                (p.descricao && p.descricao.toLowerCase().includes(search))
+            );
+            renderPasseios(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterPasseios);
+        document.addEventListener('DOMContentLoaded', loadPasseios);
+    </script>
+</body>
+</html>
