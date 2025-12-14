@@ -1,0 +1,233 @@
+Backend obrigatoriamente em Python + instruções para rodar localmente
+
+Estou procurando um(a) freelancer para desenvolver um site leve, simples, funcional e visualmente atrativo para agendamento e pagamento de passeios turísticos em Arraial do Cabo.
+
+⚠️ É obrigatório que o backend seja desenvolvido em Python.
+⚠️ O projeto deve acompanhar um arquivo .txt com instruções completas para instalação e execução local.
+
+🌊 Conceito do Site
+
+O site deve transmitir:
+
+Vibe praiana
+
+Clima de férias, turismo e passeios
+
+Sensação de leveza, confiança e vontade de viajar
+
+Diretrizes visuais:
+
+Estilo clean e moderno
+
+Cores claras (azul, branco, tons de areia e água)
+
+Design simples, bonito e funcional
+
+Sem excesso de animações ou efeitos visuais
+
+Experiência do usuário como prioridade absoluta (mobile-first)
+
+🎯 Objetivo do Projeto
+
+Apresentar os passeios turísticos
+
+Permitir que o cliente:
+
+Escolha passeios ou combos
+
+Selecione data disponível
+
+Realize o pagamento diretamente no site
+
+Após a confirmação do pagamento:
+
+Enviar mensagem automática para o WhatsApp do cliente
+
+Enviar mensagem automática para o WhatsApp do administrador
+
+⚙️ Tecnologias (Obrigatórias)
+🔹 Backend
+
+Python (obrigatório)
+
+Framework sugerido (escolher um):
+
+Django
+
+Django REST Framework
+
+FastAPI
+
+Código organizado, legível e documentado
+
+🔹 Frontend
+
+Leve e responsivo
+
+HTML, CSS moderno e JavaScript
+
+Pode utilizar framework leve (se justificar)
+
+Foco total em performance e usabilidade
+
+🔹 Banco de Dados
+
+SQLite ou PostgreSQL (justificar escolha)
+
+🧩 Funcionalidades Obrigatórias
+🌍 Site
+
+Totalmente responsivo
+
+Performance otimizada
+
+Navegação simples e clara
+
+📋 Passeios
+
+Página com listagem de todos os passeios
+
+Cards contendo:
+
+Imagem
+
+Nome
+
+Descrição curta
+
+Valor
+
+Duração
+
+Possibilidade de criar combos de passeios
+
+📅 Agendamento
+
+Seleção de passeio ou combo
+
+Escolha de data
+
+Exibição clara de valores
+
+Resumo antes do pagamento
+
+💳 Pagamento Online
+
+Pagamento direto no site
+
+Métodos obrigatórios:
+
+Pix
+
+Cartão de crédito
+
+Integração com gateway confiável (ex: Mercado Pago, Stripe, etc.)
+
+📲 WhatsApp
+
+Integração automática após pagamento
+
+Envio de mensagens para:
+
+Cliente
+
+Administrador
+
+Mensagens pré-preenchidas com:
+
+Nome
+
+Passeio
+
+Data
+
+Valor
+
+Status do pagamento
+
+⚙️ Painel Administrativo (Simples)
+
+Interface básica e objetiva
+
+Permitir:
+
+Criar, editar e remover passeios
+
+Criar e editar combos
+
+Alterar valores
+
+Definir datas disponíveis
+
+Sem sistema complexo ou corporativo
+
+📄 Arquivo Obrigatório – INSTRUÇÕES.txt
+
+O projeto deve conter obrigatoriamente um arquivo chamado, por exemplo:
+
+INSTRUCOES.txt
+
+
+Esse arquivo deve conter:
+
+Versão do Python utilizada
+
+Criação e ativação de ambiente virtual
+
+Lista de dependências (pip install -r requirements.txt)
+
+Como configurar variáveis de ambiente
+
+Como rodar o backend localmente
+
+Como rodar o frontend (se separado)
+
+Como acessar o painel administrativo
+
+Comandos para migração do banco de dados
+
+Comando para iniciar o servidor
+
+⚠️ O objetivo é que qualquer desenvolvedor consiga rodar o projeto localmente apenas seguindo esse arquivo.
+
+🚫 Não é necessário
+
+Blog
+
+Área de membros
+
+Sistema complexo
+
+Funcionalidades fora do escopo
+
+Animações excessivas
+
+📌 Requisitos Importantes
+
+Código limpo e organizado
+
+Estrutura clara de pastas
+
+Projeto fácil de manter
+
+Experiência mobile como prioridade
+
+Prazo e valor definidos desde o início
+
+🎯 Resultado Esperado
+
+Um sistema:
+
+Bonito
+
+Leve
+
+Rápido
+
+Intuitivo
+
+Desenvolvido em Python
+
+Pronto para rodar localmente sem dificuldades
+
+Focado em conversão e facilidade de uso
